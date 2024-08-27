@@ -14,6 +14,8 @@ Length of the drive
 - 2.5"
 - 1.8"
 
+Different types of drives (will mostly be seeing SATA)
+
 ![image](https://github.com/user-attachments/assets/7821f3c0-078f-4bf3-8670-27b6a4bf93b2)
 
 "SCSI" - Small Computer System Interface
