@@ -26,6 +26,7 @@ Different types of drives (will mostly be seeing SATA)
 ![image](https://github.com/user-attachments/assets/7761ee06-4cc3-4522-87e6-7c2a15d89370)
 
 Some of them use "molex" power
+
 ![image](https://github.com/user-attachments/assets/98c37e54-d4a8-4e26-85fb-c27f9cfd614c)
 
 ## PATA and IDE Interface
