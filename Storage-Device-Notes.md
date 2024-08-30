@@ -1,4 +1,4 @@
-## Storage Media
+# Storage Media
 
 In general, mass storage technologies are grouped into three broad categories:
  - Magnetic Media (Hard Disks and Tapes)
@@ -112,3 +112,136 @@ As more platters are added to the fixed HDD space, the gaps between each disk de
 
 The trend has been to decrease the number of platters by increasing the area density on each
 
+# Sectors
+
+A physical unit of hard drive data storage
+ - A "bucket" to store parts of a file into
+ - Typically 512 bytes in size + some additional bytes for internal drive control
+ - 1 sector = 4096 (4K) bytes for new disks
+
++ info
+ - ID Information - Sector # and status (good/bad)
+ - Synchronization fields - helps drive controller guide the read process
+ - ECC - Error correcting code that ensures data integrity
+
+![image](https://github.com/user-attachments/assets/588074d1-4949-4087-a19f-0af527f79d18)
+
+![image](https://github.com/user-attachments/assets/5ffce24b-f51d-4199-bf91-4dd07c45c148)
+
+## Bad Sectors
+
+Areas of the platter that are damaged and not useable
+
+Caused by
+ - Excessive read/writes
+ - certain viruses
+ - sudden voltage surges
+
+The process of identifying bad sectors is defect mapping
+
+Modern hard drives will have a pool of reserved sectors to pull from when one fails
+ - Called Spare Sectoring
+
+When Bad Sectors are identified, they can not easily be seen by any operating system
+ - Typically hardware devices such as the PC-3000 is required
+
+![image](https://github.com/user-attachments/assets/244bb18e-27b2-4f09-9b43-0f1989d985c7)
+
+## File Fragmentation
+
+![image](https://github.com/user-attachments/assets/f7b77276-8a07-4539-b8c0-32d142b7506a)
+
+Increases seek time
+
+# SSDs - Solid State Drives
+
+![image](https://github.com/user-attachments/assets/e0eec7f8-594b-40cb-9cdb-3805797ddc00)
+
+## Advantages of SSD over HD
+
+ - Constant seek time (even for random access)
+ - File fragmentation not an issue!
+ - No moving parts, shake all you want! - No mechanical failure problems, fast startup time, no motor noise
+ - Lighter in weight
+ - Low power
+
+## Problem Areas
+ - Overwriting process is complicated and expensive (read-erase-modify-write cycle)
+ - Cells have limited life cycles - wear leveling must be used
+ - Data recovery issues
+ - Data carving issues
+ - Power faults can cause data loss or worse, a bricked device
+
+## SSD Internals
+ - Flash based storage (NAND flash)
+ - Controller
+
+![image](https://github.com/user-attachments/assets/2bcc757a-a3c7-4a9f-8cd8-f673b7ab34d2)
+
+![image](https://github.com/user-attachments/assets/b5a83381-892a-461a-a6fe-5593a2b96eb8)
+
+### Data storage
+ - Data is written in blocks and pages
+ - Mapping to LBA (sectors) is maintained
+
+![image](https://github.com/user-attachments/assets/9f9973c1-8a35-49ff-a9d1-3d703eca9b3e)
+
+ - This graphic is slightly wrong - something to do with the sizing
+ - Smallest unit is section, in the page
+
+## Erasing and Writing Amplification
+
+Write is fast
+ - But rewrite/overwrite involves additional erasing step
+ - Entire blocks (not pages or sections) must be erased
+
+![image](https://github.com/user-attachments/assets/638cbcf1-d1d0-4b46-a234-d7ba8cb2819e)
+
+![image](https://github.com/user-attachments/assets/ba18ad6b-a103-4947-baa6-92e9eb865aa4)
+
+![image](https://github.com/user-attachments/assets/221da330-d277-44ad-a6e0-5af78dc66a15)
+
+## The TRIM command
+
+Full deletion on a normal HDD
+ - File is marked as deleted in the file system's database
+ - HDD has no clue which sectors are freed up
+
+SSDs need to know this info... Modern OS have support for this command
+ - Windows 7+
+ - Mac OSX 10.6.8+
+ - Android 4.3+
+ - Linux kernel 2.6.28+
+
+## Over-provisioning
+
+Individual memory cells have limited read/write cycles
+ - Few thousand cycles (5000-50000)
+
+Like hard disks
+ - SSDs have extra capacity not accessible by normal users
+
+Unlike hard disks
+ - Approx. 10-25% more storage than states capacity
+ - Overprovisioned areas are continuously used
+
+## Forensics
+
+Imaging (forensic data copy) issues?
+ - Timing - will have to be faster with an SSD
+ - Physical damage - need to be super careful physically with hard drive, power issues are a problem for SSDs
+
+Access to deleted files?
+
+Built in encryption?
+ - Hardware encryption - built in
+ - Most SSDs are self encrypting, HDDs are self encrypting
+ - Most phones and laptops will have it set up by the manufacturer
+
+Unpartitioned - Free space, cannot be accessed
+
+Unallocated partition - space in a partition that is not being used
+
+Slack space - at the block level. Unit is occupied but it doesnt fill the whole space 
+
+![image](https://github.com/user-attachments/assets/c1a6cfc4-d7b5-4608-98dc-fb71c176e59e)
