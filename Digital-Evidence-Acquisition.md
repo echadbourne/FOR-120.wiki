@@ -81,32 +81,35 @@ You can also include a photo of the disk label for example
 
 ![image](https://github.com/user-attachments/assets/e407dd17-31f1-4c6b-aa0b-431272c1b9ec)
 
-## Validating Data Aquisition
+## Validating Data Acquisition
 
 The acquisition validation is used to ensure that the forensic image is identical to the source
 
 The validation of digital evidence involves using a hashing algorithm
 to generate a hash value (aka a fingerprint) which is a unique binary or hexadecimal number
 
-Identical files will always have the saqme fingerprint even if their names differ
+Identical files will always have the same fingerprint even if their names differ
 
-Integrity check gaurantees that the data has bit been corrupted or altered during the acquisition process 
+Integrity check guarantees that the data has not been corrupted or altered during the acquisition process 
 
 ![image](https://github.com/user-attachments/assets/e24f4d6a-df25-4585-9bc4-b057e686ba90)
 
-The data integrity should be verifies using verification algorithms
+The data integrity should be verified using verification algorithms, such as:
+ - Message Digest (MD5) Hash
+ - Secure Hash Algorithm 1 (SHA-1)
+ - SHA-2
 
 ## Physical vs Logical Acquisition
 
-The physical image is the entire hard drive; it copoes all the zeroes and ones on the drive
+The physical image is the entire hard drive; it copies all the zeroes and ones on the drive
 
-hence a phsyical image of a 1TB drive will generate an image file of size 1 TB
+hence a physical image of a 1TB drive will generate an image file of size 1 TB
 
 This is the most common in digital forensic and it is important in case you suspect that the evidence has been deleted or modified 
 
 ![image](https://github.com/user-attachments/assets/9c3249d7-226f-4d30-9594-c7b70da6312b)
 
-### Logical Aquisition
+### Logical Acquisition
 
 The logical image is part of the hard drive, a certain volume(s) of the drive
 
@@ -116,13 +119,13 @@ This is very useful in case you are interested only in the information contained
 
 In some cases, you know what files you need for the investigation
 
-### Live Aquisition
+### Live Acquisition
 
-If the target machine is powered on and running, the acquisition is called live acquisition (aka Online Acquisition), The live acquisition helped to collect important information such as memory content, uncencrypted data, passwords, and open network connections
+If the target machine is powered on and running, the acquisition is called live acquisition (aka Online Acquisition), The live acquisition helped to collect important information such as memory content, unencrypted data, passwords, and open network connections
 
-IUn live Acquisition, it will be difficult to avoid contamination, since the tools and commandfs ytouy will use will change the time and date of file acces, use DLLs, or shared libraries, trigger m,alware, or even rebootthe device
+In live Acquisition, it will be difficult to avoid contamination, since the tools and commands you will use will change the time and date of file access, use DLLs, or shared libraries, trigger malware, or even reboot the device
 
-OIn some cases, the investigated device cannot be brought down
+In some cases, the investigated device cannot be brought down
 
 ### Live vs Static
 
@@ -130,13 +133,13 @@ The static acquisition (aka dead) is when the target machine is powered off
 
 In such cases, you could remove the hard drive and connect it to a hardware write-blocker or boot it from a live forensic OS
 
-The write blocker will prevent the modificastion of the hard drive since the device allows read only from the evidence drive
+The write blocker will prevent the modification of the hard drive since the device allows read only from the evidence drive
 
-Examples of static data are emails, images, word documentsm web activity, spreadsheet, slack space, swap files, unallocated drive space, and deleted files
+Examples of static data are emails, images, word documents web activity, spreadsheet, slack space, swap files, unallocated drive space, and deleted files
 
 ### Local vs Remote
 
-Local is when you have physical access to the inverstigated system
+Local is when you have physical access to the investigated system
 
-While in remote aquisition, you will need network tools to creatye connections for evidence acquisition
+While in remote acquisition, you will need network tools to create connections for evidence acquisition
 
