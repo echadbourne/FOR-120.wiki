@@ -96,3 +96,47 @@ Integrity check gaurantees that the data has bit been corrupted or altered durin
 
 The data integrity should be verifies using verification algorithms
 
+## Physical vs Logical Acquisition
+
+The physical image is the entire hard drive; it copoes all the zeroes and ones on the drive
+
+hence a phsyical image of a 1TB drive will generate an image file of size 1 TB
+
+This is the most common in digital forensic and it is important in case you suspect that the evidence has been deleted or modified 
+
+![image](https://github.com/user-attachments/assets/9c3249d7-226f-4d30-9594-c7b70da6312b)
+
+### Logical Aquisition
+
+The logical image is part of the hard drive, a certain volume(s) of the drive
+
+For example, if a hard drive contains two partitions, D and E, the logical image would be data from E: Drive or D: Drive
+
+This is very useful in case you are interested only in the information contained in the drive
+
+In some cases, you know what files you need for the investigation
+
+### Live Aquisition
+
+If the target machine is powered on and running, the acquisition is called live acquisition (aka Online Acquisition), The live acquisition helped to collect important information such as memory content, uncencrypted data, passwords, and open network connections
+
+IUn live Acquisition, it will be difficult to avoid contamination, since the tools and commandfs ytouy will use will change the time and date of file acces, use DLLs, or shared libraries, trigger m,alware, or even rebootthe device
+
+OIn some cases, the investigated device cannot be brought down
+
+### Live vs Static
+
+The static acquisition (aka dead) is when the target machine is powered off
+
+In such cases, you could remove the hard drive and connect it to a hardware write-blocker or boot it from a live forensic OS
+
+The write blocker will prevent the modificastion of the hard drive since the device allows read only from the evidence drive
+
+Examples of static data are emails, images, word documentsm web activity, spreadsheet, slack space, swap files, unallocated drive space, and deleted files
+
+### Local vs Remote
+
+Local is when you have physical access to the inverstigated system
+
+While in remote aquisition, you will need network tools to creatye connections for evidence acquisition
+
